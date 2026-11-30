@@ -1,0 +1,35 @@
+{
+  "source_commit": "06a49417bcab4a540c0b7148e50e8efcb0dda2f2",
+  "documents": [
+    {
+      "source": "docs/entrega/reporte-tecnico.md",
+      "source_sha256": "438b5763ac06c1f1b9275ac89a94430860ece4c76a30a2202ec9888b460bb4ac",
+      "docx": "docs/entrega/word/Reporte_Tecnico_ExpiryAlert.docx",
+      "sha256": "67361fa4e99c610064e3d243775b27dc6502b51a283af802e67d5ff54d30ff0e",
+      "bytes": 30683,
+      "pages": 6,
+      "text_matches": true,
+      "tables": 3,
+      "links": 14,
+      "all_links_match": true,
+      "ooxml_valid": true,
+      "no_blank_pages": true,
+      "text_within_page": true
+    },
+    {
+      "source": "docs/entrega/manual-usuario.md",
+      "source_sha256": "d97766e54ed0f3396d2465268e40d220608d842d97afd19241f92ec5be26549f",
+      "docx": "docs/entrega/word/Manual_Usuario_ExpiryAlert.docx",
+      "sha256": "05942b81fbf2c05dd8ff762c10dc32ff613d298b2ee4d7845dd81c38d53668ba",
+      "bytes": 27337,
+      "pages": 3,
+      "text_matches": true,
+      "tables": 1,
+      "links": 0,
+      "all_links_match": true,
+      "ooxml_valid": true,
+      "no_blank_pages": true,
+      "text_within_page": true
+    }
+  ]
+}
