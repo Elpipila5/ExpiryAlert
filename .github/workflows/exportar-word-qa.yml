@@ -3,6 +3,12 @@ on:
   push:
     branches: ['export/word-expiryalert-142']
     paths: ['.github/workflows/exportar-word-qa.yml', 'scripts/exportar-word-qa.py']
+  pull_request:
+    branches: ['main']
+    paths: ['.github/workflows/exportar-word-qa.yml', 'scripts/exportar-word-qa.py']
+concurrency:
+  group: exportar-word-expiryalert
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -11,6 +17,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: export/word-expiryalert-142
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
