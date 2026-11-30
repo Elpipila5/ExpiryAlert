@@ -28,7 +28,9 @@ def node(tag, attrs=None):
     return el
 
 def reference(title, path):
-    doc = Document()
+    with path.open('wb') as ref_file:
+        subprocess.run(['pandoc', '--print-default-data-file=reference.docx'], stdout=ref_file, check=True)
+    doc = Document(path)
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     sec.top_margin = sec.bottom_margin = sec.left_margin = sec.right_margin = Cm(2)
@@ -48,6 +50,10 @@ def reference(title, path):
         s.font.size = Pt(size)
         s.font.bold = True
         s.font.color.rgb = RGBColor.from_string('126D63')
+        fonts = s.element.get_or_add_rPr().rFonts
+        if fonts is not None:
+            for attr in ['w:asciiTheme','w:hAnsiTheme','w:eastAsiaTheme','w:cstheme']:
+                fonts.attrib.pop(qn(attr), None)
         s.paragraph_format.space_before = Pt(14 if n > 1 else 0)
         s.paragraph_format.space_after = Pt(7 if n > 1 else 16)
         s.paragraph_format.keep_with_next = True
@@ -119,6 +125,9 @@ for source_path, name in SOURCES:
     subprocess.run(['pandoc', '-f', 'gfm', '-t', 'docx', '--standalone',
         '--reference-doc='+str(ref), '--lua-filter='+str(lua),
         '--metadata=lang:es-MX', str(source), '-o', str(out)], check=True)
+    before_ast = json.loads(cmd('pandoc', '-f', 'docx', '-t', 'json', out))
+    print('TABLES_SOURCE '+name+' '+json.dumps([norm(text_content(t)) for t in nodes(source_ast['blocks'],'Table')],ensure_ascii=False))
+    print('TABLES_BEFORE '+name+' '+json.dumps([norm(text_content(t)) for t in nodes(before_ast['blocks'],'Table')],ensure_ascii=False))
     doc = Document(out)
     doc.core_properties.title = title
     doc.core_properties.subject = source_url
@@ -171,6 +180,10 @@ for source_path, name in SOURCES:
     actual_links = [x['c'][-1][0] for x in nodes(word_ast['blocks'], 'Link')]
     assert actual_links == expected_links, (name, expected_links, actual_links)
     assert len(nodes(source_ast['blocks'], 'Table')) == len(nodes(word_ast['blocks'], 'Table'))
+    expected_tables = [norm(text_content(t)) for t in nodes(source_ast['blocks'],'Table')]
+    actual_tables = [norm(text_content(t)) for t in nodes(word_ast['blocks'],'Table')]
+    print('TABLES_AFTER '+name+' '+json.dumps(actual_tables,ensure_ascii=False))
+    assert actual_tables == expected_tables, 'Contenido fuera de tablas: '+name
     subprocess.run(['libreoffice', '-env:UserInstallation=file:///tmp/expiryalert-word-lo',
         '--headless', '--convert-to', 'pdf', '--outdir', str(QA), str(out)], check=True, timeout=120)
     pdf = QA / f'{name}.pdf'
