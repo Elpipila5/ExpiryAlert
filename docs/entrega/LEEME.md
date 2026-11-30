@@ -2,7 +2,7 @@
 
 Proyecto de Desarrollo Móvil Integral, IDGS10, Universidad Tecnológica de Montemorelos. Docente: Ing. Mario Alberto Chacón Muñoz. Periodo septiembre–noviembre de 2026; presentación el 24 y 25 de noviembre.
 
-**Firebase propio conectado:** 1.4.2 conserva el archivo oficial de `expiryalert-49b5e`, que ya tiene Authentication y reglas publicadas. **Usar la cuenta ya creada en la app o registrar una nueva si no se tiene:** no se migraron cuentas ni inventario del proyecto anterior. [Configuración y aceptación pendiente](../firebase-proyecto-propio.md).
+**Firebase propio conectado:** 1.4.2 conserva el archivo oficial de `expiryalert-49b5e`, que ya tiene Authentication y reglas publicadas. **Usar la cuenta ya creada en la app o registrar una nueva si no se tiene:** no se migraron cuentas ni inventario del proyecto anterior. [Configuración y validación del usuario](../firebase-proyecto-propio.md).
 
 ## Contenido preparado
 
@@ -22,7 +22,7 @@ Para instalar el APK de CI sobre otra instalación es necesaria la misma firma. 
 
 ## Firebase del proyecto propio
 
-Las fotos nuevas se guardan en el campo `fotoProducto` del documento privado del producto. El proyecto nuevo `expiryalert-49b5e` ya tiene Firestore Standard y acceso por correo/contraseña. Las reglas ampliadas se publicaron el 24/11/2026 y se comprobaron tres casos en el simulador. Android 1.4.2 conserva el archivo oficial de configuración. El usuario confirmó que su cuenta aparece en Authentication; queda por registrar la aceptación de productos/fotos con el teléfono y servicio reales. [Correcciones y pruebas 1.4.2](../pruebas/correcciones-142.md).
+Las fotos nuevas se guardan en el campo `fotoProducto` del documento privado del producto. El proyecto nuevo `expiryalert-49b5e` ya tiene Firestore Standard y acceso por correo/contraseña. Las reglas ampliadas se publicaron el 24/11/2026 y se comprobaron tres casos en el simulador. Android 1.4.2 conserva el archivo oficial de configuración. El usuario confirmó su cuenta en Authentication y, el 30/11/2026, el guardado de fotos de productos/perfil, los avisos diarios y la detección de un producto para reponer. [Aceptación comunicada desde el teléfono](../pruebas/cierre-sprint9.md). [Correcciones y pruebas 1.4.2](../pruebas/correcciones-142.md).
 
 Para una publicación posterior:
 
