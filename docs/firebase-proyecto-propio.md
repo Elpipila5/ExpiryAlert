@@ -42,7 +42,7 @@ El solicitante proporcionó el archivo oficial `google-services.json`. Se verifi
 
 El archivo cliente contiene identificadores usados por el SDK Android; no es una cuenta de servicio ni una credencial administrativa. Authentication y las reglas publicadas protegen los productos.
 
-## Aceptación pendiente en el teléfono
+## Casos de aceptación propuestos al 24/11/2026
 
 1. Actualizar `main` o `v21`, sincronizar Gradle y ejecutar Run desde Android Studio con la misma firma anterior. Verificar **1.4.1** al final de Mi perfil.
 2. Registrar una cuenta dentro de la app: Authentication del proyecto nuevo comienza vacío. No se migraron automáticamente cuentas ni inventario del proyecto anterior. Las preferencias locales ligadas al UID anterior no pasan automáticamente a la cuenta nueva.
@@ -53,3 +53,9 @@ Estas pruebas de aceptación no se declaran realizadas por compilar el APK o pas
 ## Confirmación posterior y versión 1.4.2
 
 El usuario confirmó que el registro de su cuenta aparece en Authentication y que encontró la vista de datos de Firestore. Se conserva el archivo oficial de configuración y el proyecto `expiryalert-49b5e` en 1.4.2; no hace falta crear otra cuenta para actualizar desde 1.4.1. Los flujos automatizados de alta, foto, edición, eliminación y permisos se ejecutan con un backend demo local y se documentan en [correcciones 1.4.2](pruebas/correcciones-142.md). Esa prueba aislada no certifica operaciones con la cuenta real.
+
+## Confirmación de funcionamiento — 30/11/2026
+
+El usuario confirmó que se guardan las fotos de los productos y la foto de perfil. También informó que llegan las notificaciones diarias y que una bolsa de papitas ya consumida aparece como producto para reponer. La foto de perfil continúa siendo local por cuenta; la del producto se conserva en su documento según el modelo implementado.
+
+Esta es una validación comunicada por el usuario desde el teléfono. Los pasos concretos de cierre/reinicio de sesión, la versión instalada y las condiciones de ahorro de batería no se especificaron en ese reporte. Los casos y su resultado quedan registrados en [el cierre técnico](pruebas/cierre-sprint9.md).

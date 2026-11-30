@@ -52,6 +52,10 @@ seguridad/node_modules/.bin/firebase emulators:exec --only firestore,auth --proj
 
 El permiso HTTP de debug se limita a los destinos locales del emulador. Los servicios reales y las fotos web siguen usando HTTPS. No se cambian `google-services.json`, las reglas publicadas ni el esquema de productos.
 
-## Límites de la aceptación
+## Aceptación y alcance de la evidencia
 
-El registro en Authentication fue confirmado por el usuario. La comprobación automatizada local no certifica un guardado/foto con su cuenta real, ni notificaciones bajo ahorro de batería en el Xiaomi. Estos casos requieren observar el dispositivo y servicio reales; no constituyen funciones nuevas pendientes de programación. Las participaciones quedan fuera de este cierre técnico por indicación del solicitante.
+El registro en Authentication fue confirmado previamente por el usuario. El **30/11/2026** confirmó también que se guardan las imágenes de productos y la foto de perfil, que recibe las notificaciones diarias y que una bolsa de papitas ya consumida aparece para reponer. Estos casos cuentan con aceptación comunicada desde el teléfono, además de la verificación automatizada.
+
+El reporte no detalla cierre/reinicio de sesión, una hora de desayuno concreta ni las condiciones de ahorro de batería. La suite local cubre sus casos de integración documentados; la entrega bajo modos específicos de batería depende del dispositivo. La [lista de cierre](cierre-sprint9.md) conserva el resultado comunicado y separa la evidencia de presentación.
+
+Esta actualización registra pruebas comunicadas por el usuario; mantiene la versión 1.4.2 y sus resultados técnicos. Las participaciones quedan fuera del cierre por indicación del solicitante.

@@ -1,6 +1,6 @@
 # Cierre técnico del Sprint 9
 
-Estado al 26/11/2026: versión 1.4.2, código 9. El alcance funcional del cronograma F01–F10 está implementado. Este cierre atiende correcciones, integración y validación técnica; las participaciones se excluyen a petición del solicitante.
+Base técnica al 26/11/2026: versión 1.4.2, código 9. Actualización de aceptación del usuario: 30/11/2026. El alcance funcional del cronograma F01–F10 está implementado. Este cierre atiende correcciones, integración y validación técnica; las participaciones se excluyen a petición del solicitante.
 
 ## Alcance disponible
 
@@ -22,11 +22,21 @@ El [informe de 1.4.2](correcciones-142.md) documenta los defectos reproducidos a
 
 Las reglas del Firebase propio `expiryalert-49b5e` se publicaron el 24/11. El usuario confirmó posteriormente que su cuenta aparece en Authentication y que encontró la vista de datos de Firestore. Este cambio conserva la configuración del servicio y sus reglas.
 
-## Comprobaciones finales en el teléfono
+## Aceptación comunicada desde el teléfono — 30/11/2026
 
-1. Actualizar sin desinstalar y comprobar **1.4.2** en Mi perfil. Usar la cuenta ya creada en el Firebase propio.
-2. Guardar un producto con foto y comprobar su persistencia tras cerrar y abrir sesión con la cuenta real.
-3. Observar un recordatorio con la app cerrada y las condiciones de ahorro de batería del Xiaomi. Android/WorkManager pueden retrasar el horario.
-4. Descargar los artefactos del workflow aprobado y conservar la demostración final. [Entrega y manuales](../entrega/LEEME.md).
+El usuario confirmó directamente el funcionamiento de estos casos en su aplicación:
 
-Las pruebas de integración no acceden a la cuenta real ni acreditan las restricciones de batería de ese teléfono. Estos límites de aceptación se informan sin inventar resultados.
+| Caso | Resultado comunicado |
+| --- | --- |
+| Fotos de productos | Las imágenes se guardan. |
+| Foto de perfil | La foto se guarda. |
+| Notificaciones diarias | Los avisos llegan al teléfono. |
+| Productos por reponer | Una bolsa de papitas que el usuario ya consumió aparece como producto para reponer. El usuario confirma el funcionamiento de esta detección. |
+
+La fuente de esta aceptación es el reporte del usuario en el chat. Complementa las pruebas automatizadas y la confirmación previa de Authentication. Los pasos concretos de cierre/reinicio de sesión, horario de desayuno y configuración de batería no se detallaron en este reporte; la prueba se registra con el alcance comunicado.
+
+## Material para la entrega
+
+El APK, el código fuente, los manuales y los resultados de pruebas están preparados. Conservar capturas o una demostración como evidencia de presentación. [Entrega y manuales](../entrega/LEEME.md).
+
+La presentación final del cronograma se registra por separado del funcionamiento de la aplicación. Las participaciones quedan fuera de esta revisión, según lo solicitado.
