@@ -138,7 +138,6 @@ for source_path, name in SOURCES:
             doc.styles[style].font.size = Pt(9)
     for table in doc.tables:
         table.autofit = False
-        table.style = 'Table Grid'
         widths = [Cm(4.5), Cm(12.5)] if len(table.columns) == 2 else [Cm(17/len(table.columns))] * len(table.columns)
         for col, width in zip(table.columns, widths): col.width = width
         for i, row in enumerate(table.rows):
